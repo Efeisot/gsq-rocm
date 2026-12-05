@@ -1,0 +1,23 @@
+name: minicpm5-15b-exl3-balanced
+target_bpw: 3.9
+head_bits: 6
+default_bits: 4.0
+rules:
+  - match: '*.self_attn.q_proj'
+    bits: 5.0
+  - match: '*.self_attn.k_proj'
+    bits: 5.0
+  - match: '*.self_attn.v_proj'
+    bits: 5.0
+  - match: '*.self_attn.o_proj'
+    bits: 5.0
+  - match: '*.mlp.experts.*.gate_proj'
+    bits: 4.0
+  - match: '*.mlp.experts.*.up_proj'
+    bits: 4.0
+  - match: '*.mlp.experts.*.down_proj'
+    bits: 4.0
+  - match: '*.mlp.shared_experts.*'
+    bits: 6.0
+  - match: 'model.layers.0.mlp.*'
+    bits: 6.0
